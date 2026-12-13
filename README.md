@@ -13,7 +13,7 @@
 > This repository holds the **downloads and documentation**. The screenshots use an invented demo team.
 
 ## Contents
-- [Screenshots](#screenshots) · [Quick start](#quick-start) · [Features](#features) · [Match records](#match-records) · [How it works](#how-it-works) · [Organiser field maps](#organiser-field-maps) · [Smartwatch](#wear-os-smartwatch) · [DIY hardware](#diy-lora-watch-and-radar-prototype) · [Privacy and security](#privacy-and-security) · [Project status](#project-status)
+- [Screenshots](#screenshots) · [Skins](#skins) · [Quick start](#quick-start) · [Features](#features) · [Match records](#match-records) · [How it works](#how-it-works) · [Organiser field maps](#organiser-field-maps) · [Smartwatch](#wear-os-smartwatch) · [DIY hardware](#diy-lora-watch-and-radar-prototype) · [Privacy and security](#privacy-and-security) · [Project status](#project-status)
 
 ## Screenshots
 
@@ -42,12 +42,23 @@ This is how you will use it most: the phone on your chest rig or arm, lying side
 
 *Screenshots are from the web app. The Android app has the same tactical tools with a native layout.*
 
+## Skins
+
+Pick the look you like in **Settings > SKIN** (⚙). There are 11 military styles; **Ammo crate** is the default and **Classic** keeps the old look. Two extra settings: **map darkness** (off, low, medium, high) and **panel opacity** (100%, 85%, 70%). Map markings always keep their bright colours, whatever the skin.
+
+<p align="center"><img src="docs/skins-all.jpg" width="900" alt="The 11 skins with the phone upright, and the skin picker"></p>
+
+**Phone sideways:**
+
+<p align="center"><img src="docs/skins-land.jpg" width="900" alt="The 11 skins with the phone sideways"></p>
+
 ## Quick start
 
 1. **Android:** download the APK from [Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest) and allow the installation when Android asks. Later versions are offered inside the app.
 2. **iPhone or computer:** open **https://logan-tech-airsoft.web.app/** (allow location and compass).
 3. Type a **callsign**, a **team name** and pick a side (Alpha, Bravo, Charlie).
-4. Friends who type the **same team name** appear on your map. Use **Invite friends** to send them a link.
+4. The first time, the app asks for the **team access code**. Ask your organiser for it.
+5. Friends who type the **same team name** appear on your map. Use **Invite friends** to send them a link.
 
 ## Features
 
@@ -83,7 +94,7 @@ This is how you will use it most: the phone on your chest rig or arm, lying side
 > The SOS is a help for your squad, **not** a replacement for emergency services. Call them directly in a real emergency.
 
 ### Comfort
-Night mode (red filter / low brightness), combat lock with four giant buttons for gloves, portrait and landscape, compass calibration, screen kept awake.
+11 skins with map darkness and panel opacity, night mode (red filter / low brightness), combat lock with four giant buttons for gloves, portrait and landscape, compass calibration, screen kept awake. The Android app tells you when a new version is ready.
 
 ## How it works
 
@@ -224,7 +235,8 @@ gantt
 - No account, email or password: the app signs in anonymously.
 - Nothing is sent before you finish the entry screen.
 - The database refuses anyone who is not signed in, and nobody can list the teams.
-- **The team name works like a password.** Anyone who knows it can join, so choose one that is hard to guess.
+- **Team access code:** only devices that typed the right code can read or write the teams. The organiser can change the code at any time, which logs everyone out.
+- Choose a team name that is hard to guess: anyone with the access code and the team name can join that team.
 - Your position is shared with your team while you use the app.
 - Teams do not see each other; only the organiser panel sees every team.
 
@@ -232,9 +244,11 @@ gantt
 
 | Part | State |
 |---|---|
-| Android app | Released (1.3.0) |
-| Web app (iPhone) | Online |
-| Field maps | New: tested in the web app, Android screens still need field testing |
+| Android app | Released (1.5.0), with update notice inside the app |
+| Web app (iPhone) | Online, same skins as Android |
+| Field maps | Tested in the web app, Android screens still need field testing |
+| Skins | New in 1.5.0: 11 styles on Android and web |
+| Team access code | Active on Android and web |
 | Wear OS app | Working, installed manually |
 | LoRa radio | Tested and working |
 | DIY watch and radar | Prototype, assembled units not tested yet |
