@@ -175,12 +175,25 @@ A desktop page for the person running the game: every team live on one map, even
 
 ## Wear OS smartwatch
 
-A companion for Wear OS watches, fed by the phone:
+<p align="center"><img src="docs/watch-splash.png" width="200" alt="Logan Tech Airsoft starting on the watch"></p>
 
-- Rotating radar with the watch compass (`5 m` to `500 m`), radar or satellite view
-- One-glove actions: kill, hit / alive, pings, SOS
-- Squad list with direction arrows, respawn and safe zone overlays
-- Vibration that tells you the direction of a contact
+A companion for Wear OS watches. It shows the same squad as your phone, so you can follow the game and act without taking the phone out. Keep the phone app running; the watch uses its own GPS when it has one. **Swipe left or right** to move between the three screens.
+
+| Screen | What you see and what you can do |
+|:-:|---|
+| <img src="docs/watch-radar.png" width="210"><br>**1. Radar** | You are the **white arrow** in the centre. Teammates are dots with their name: **green** alive, **orange** needs a medic, **red ✕** hit. **Red cones** are enemies marked by the squad, pointing the way they face; they fade after 3 minutes. **Green circle** = safe zone, **red circle** = objective, **yellow ring** = regroup point, **line** = shared route.<br>Buttons on top: **N-UP / HDG** (tap: north up, or the map turns with you; hold: correct the compass by 5°), **range** (tap: 5 m up to 500 m), **RAD / SAT** (tap: black radar or satellite). Under them the match clock; at the bottom your kills and deaths. |
+| <img src="docs/watch-satellite.png" width="210"><br>**Satellite view** | The same radar on top of the satellite picture of the field. |
+| <img src="docs/watch-actions.png" width="210"><br>**2. Quick actions** | Tap a quarter: **ENEMY**, **OBJECTIVE**, **MEDIC** (tap again when you are healed) or **REGROUP**. The mark is placed where you stand and the whole squad sees it.<br>**Hold the centre:** ALERT, every teammate's phone and watch vibrates.<br>**Hold SOS for 3 seconds:** real emergency (see [Safety](#safety)). |
+| <img src="docs/watch-squad.png" width="210"><br>**3. Squad** | Team name and how many are alive, the active marks and every teammate with status, score, distance and an arrow pointing to them. Further down: compass calibration and red night mode. |
+
+**Side button, with gloves and without looking:** 1 press = +1 kill · 2 presses = hit (2 more = back alive) · 3 presses = radar / satellite.
+
+**The watch tells you, even when you do not look at it:**
+- It vibrates when a new enemy is marked near you and shows the side and distance (`CONTACT LEFT 25m`).
+- Banners for your respawn countdown (`KIA 04:59`, `RESPAWN READY`), the safe zone (`MAG OUT • SAFE ON`), being too far from the squad (`ISOLATED`) and a teammate's SOS with distance and direction.
+- **Palm over the screen:** it goes black at once (stealth). Tap to wake it.
+
+*Watch screenshots use an invented demo squad.*
 
 **Download:** `LoganTechAirsoft-RelogioWearOS.apk` in [Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest). It needs Wear OS 3 or newer and the phone app on your phone.
 
