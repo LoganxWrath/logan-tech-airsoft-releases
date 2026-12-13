@@ -182,7 +182,20 @@ A companion for Wear OS watches, fed by the phone:
 - Squad list with direction arrows, respawn and safe zone overlays
 - Vibration that tells you the direction of a contact
 
-It is installed from a computer and is not yet published as a download here.
+**Download:** `LoganTechAirsoft-RelogioWearOS.apk` in [Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest). It needs Wear OS 3 or newer and the phone app on your phone.
+
+Watches cannot install an APK by themselves, so you install it once from a computer:
+
+1. Install the phone app first.
+2. On the watch: open **Settings > About watch** and tap the **software version** (or **build number**) 5 times to unlock **Developer options**.
+3. In **Developer options**, turn on **ADB debugging** and **Wireless debugging**. Keep the watch on the same Wi-Fi as the computer.
+4. On the computer, install [Android platform tools](https://developer.android.com/tools/releases/platform-tools). In **Wireless debugging** on the watch, tap **Pair new device**, then run:
+   ```
+   adb pair <ip:port shown for pairing>   (type the pairing code)
+   adb connect <ip:port shown on the watch>
+   adb install LoganTechAirsoft-RelogioWearOS.apk
+   ```
+5. Open the app on the watch. Later versions are installed the same way.
 
 ## DIY LoRa watch and radar (prototype)
 
@@ -249,7 +262,7 @@ gantt
 | Field maps | Tested in the web app, Android screens still need field testing |
 | Skins | New in 1.5.0: 11 styles on Android and web |
 | Team access code | Active on Android and web |
-| Wear OS app | Working, installed manually |
+| Wear OS app | Working, download in Releases (installed from a computer) |
 | LoRa radio | Tested and working |
 | DIY watch and radar | Prototype, assembled units not tested yet |
 
