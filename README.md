@@ -1,0 +1,247 @@
+<p align="center"><img src="docs/banner.png" alt="Logan Tech Airsoft - tactical squad tracker" width="100%"></p>
+
+<p align="center">
+<a href="https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest"><img src="https://img.shields.io/badge/ANDROID-download_APK-84cc16?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+<a href="https://logan-tech-airsoft.web.app/"><img src="https://img.shields.io/badge/IPHONE_/_WEB-open_the_map-c8844a?style=for-the-badge&logo=safari&logoColor=white" alt="Open web app"></a>
+<img src="https://img.shields.io/badge/price-free-283320?style=for-the-badge" alt="Free">
+<img src="https://img.shields.io/badge/license-closed_source-8b1a1a?style=for-the-badge" alt="Closed source">
+<img src="https://img.shields.io/badge/languages-EN_·_PT_·_NL_·_FR-283320?style=for-the-badge" alt="Languages">
+</p>
+
+**Logan Tech Airsoft** is a tactical map for airsoft squads. Everyone sees their teammates live on satellite imagery, marks enemies, draws routes and keeps score, from an Android phone, an iPhone browser or a smartwatch. A do-it-yourself LoRa watch with a radar cartridge is in development.
+
+> This repository holds the **downloads and documentation**. The screenshots use an invented demo team.
+
+## Contents
+- [Screenshots](#screenshots) · [Quick start](#quick-start) · [Features](#features) · [Match records](#match-records) · [How it works](#how-it-works) · [Organiser field maps](#organiser-field-maps) · [Smartwatch](#wear-os-smartwatch) · [DIY hardware](#diy-lora-watch-and-radar-prototype) · [Privacy and security](#privacy-and-security) · [Project status](#project-status)
+
+## Screenshots
+
+### In the field: phone sideways
+This is how you will use it most: the phone on your chest rig or arm, lying sideways. The map gets the room and the action buttons sit under your right thumb.
+
+<p align="center"><img src="docs/land-map.jpg" width="900" alt="Landscape squad map"></p>
+
+| Tactical grid A1-D4 | Night mode |
+|:-:|:-:|
+| <img src="docs/land-grid.jpg" width="440"> | <img src="docs/land-night.jpg" width="440"> |
+
+**Combat lock:** four giant buttons you can hit with gloves on, without looking closely.
+
+<p align="center"><img src="docs/land-lock.jpg" width="900" alt="Combat lock"></p>
+
+### Phone upright
+
+| Live squad map | Organiser field map | Squad list |
+|:-:|:-:|:-:|
+| <img src="docs/map.jpg" width="260"> | <img src="docs/fieldmap.jpg" width="260"> | <img src="docs/squad.jpg" width="260"> |
+
+| Join a team | Align a field map | Field map menu | Scoreboard |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/join.jpg" width="200"> | <img src="docs/fieldmap-align.jpg" width="200"> | <img src="docs/fieldmap-menu.jpg" width="200"> | <img src="docs/stats.jpg" width="200"> |
+
+*Screenshots are from the web app. The Android app has the same tactical tools with a native layout.*
+
+## Quick start
+
+1. **Android:** download the APK from [Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest) and allow the installation when Android asks. Later versions are offered inside the app.
+2. **iPhone or computer:** open **https://logan-tech-airsoft.web.app/** (allow location and compass).
+3. Type a **callsign**, a **team name** and pick a side (Alpha, Bravo, Charlie).
+4. Friends who type the **same team name** appear on your map. Use **Invite friends** to send them a link.
+
+## Features
+
+### Map and navigation
+| Tool | What it does |
+|---|---|
+| Satellite / terrain / streets | Three map layers; Android can cache the field for offline use |
+| Live squad | Teammates with status, view cone from their compass, battery and GPS accuracy |
+| Tactical grid | A1-D4 sectors of 100 m for voice callouts |
+| Ruler | Distance and bearing between two points |
+| Routes | Draw a route and share it with the team |
+| Breadcrumbs | Where you have just walked |
+| Tracking | Pick a teammate or mark and follow distance and direction |
+
+### Combat
+| Tool | What it does |
+|---|---|
+| Enemy marking | Press and drag to show position **and facing direction**; fades after 3 minutes with a countdown |
+| Triangulation | Two bearing reports that cross show a probable enemy position |
+| Pings | Objective, regroup, medic, squad alert |
+| Field zones | Safe zone, respawns, objective zone |
+| Status and score | Alive / hit / medic, kills and deaths, scoreboard, 5-minute respawn timer |
+| Match tools | Match clock, respawn wave warnings, quick radio phrases translated on each device |
+
+### Safety
+| Tool | What it does |
+|---|---|
+| Real SOS | Hold 3 seconds: every teammate gets an alarm with your position, with a button to call 112 |
+| Isolation warning | Nearest teammate is more than 150 m away |
+| Friendly fire warning | A teammate is in your line of sight |
+| Low battery | A teammate drops to 15% or less |
+
+> The SOS is a help for your squad, **not** a replacement for emergency services. Call them directly in a real emergency.
+
+### Comfort
+Night mode (red filter / low brightness), combat lock with four giant buttons for gloves, portrait and landscape, compass calibration, screen kept awake.
+
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph Players
+        A[Android app]
+        I[iPhone / browser<br/>web app]
+        W[Wear OS watch]
+    end
+    subgraph Cloud
+        DB[(Secure cloud<br/>database)]
+    end
+    O[Organiser panel<br/>on a local computer]
+    A <--> DB
+    I <--> DB
+    W <--> A
+    DB --> O
+    D[DIY LoRa watch] <-. Bluetooth .-> A
+    R[Radar cartridge] -. LoRa 868 MHz .-> D
+    D <-. LoRa 868 MHz .-> D2[Other DIY watches]
+    M[External LoRa radio] <-. Bluetooth .-> A
+```
+
+### Marking an enemy
+
+```mermaid
+sequenceDiagram
+    participant You
+    participant Phone
+    participant Cloud
+    participant Squad
+    You->>Phone: Press on the map and drag
+    Phone->>Cloud: Enemy position and facing
+    Cloud->>Squad: Red cone on everyone's map
+    Note over Squad: Countdown 3:00, then it disappears
+```
+
+## Match records
+
+| Where | What is kept | How |
+|---|---|---|
+| Android app | Your career: games played, total kills and deaths, K/D and a history of matches | Open **STATS** and save the match when the game ends |
+| Team scoreboard (Android and web) | Kills and deaths of everyone in the current team | Automatic |
+| Organiser panel | The whole game: where everyone moved and what was marked | Press **Record** at the start, export the file, replay it later with a heat map |
+
+```mermaid
+flowchart LR
+    G[Game] --> S[Live scoreboard]
+    S -->|save match in STATS| C[Your career history]
+    G -->|organiser presses Record| J[Replay file]
+    J --> R[Replay and heat map]
+```
+
+## Organiser field maps
+
+Load the map the organiser sent you and see it **on top of the satellite view**.
+
+```mermaid
+flowchart TD
+    F[File from the organiser] --> T{Type}
+    T -->|KMZ with image| P[Placed automatically]
+    T -->|Picture or PDF| S[Tap a spot on the picture<br/>and the same spot on the map]
+    S --> S2[Repeat with a second spot<br/>or use your GPS position]
+    S2 --> P
+    T -->|KML or GPX| N[Points and boundaries added]
+    P --> V[Visible offline<br/>adjust opacity, hide or delete]
+    N --> V
+```
+
+PDF import is Android only (in the web app, import a screenshot). The map stays on your device; each player imports their own.
+
+## Organiser panel
+
+A desktop page for the person running the game: every team live on one map, event feed, recording, after-action replay with speed control and a heat map. It runs locally on the organiser's computer and is **not** part of the public download. Its interface is in Portuguese.
+
+<p align="center"><img src="docs/organiser.jpg" width="900" alt="Organiser panel"></p>
+
+## Wear OS smartwatch
+
+A companion for Wear OS watches, fed by the phone:
+
+- Rotating radar with the watch compass (`5 m` to `500 m`), radar or satellite view
+- One-glove actions: kill, hit / alive, pings, SOS
+- Squad list with direction arrows, respawn and safe zone overlays
+- Vibration that tells you the direction of a contact
+
+It is installed from a computer and is not yet published as a download here.
+
+## DIY LoRa watch and radar (prototype)
+
+For fields with no phone signal. **The LoRa radio link has been tested and works well.** Firmware compiles and the 3D cases are designed; the assembled watch and radar cartridge are still to be tested.
+
+| Assembly | Watch case and bezel |
+|:-:|:-:|
+| <img src="docs/cad-assembly.png" width="420"> | <img src="docs/cad-case.png" width="420"> |
+
+```mermaid
+flowchart TB
+    subgraph Watch
+        MCU[Main board]
+        L[LoRa radio]
+        LCD[Colour display]
+        G[GPS]
+        C[Compass]
+        B[4 buttons]
+        BAT[Battery]
+        BAT --> MCU
+        G --> MCU
+        C --> MCU
+        B --> MCU
+        MCU --> LCD
+        MCU <--> L
+    end
+    subgraph Radar cartridge
+        RD[Motion radar<br/>up to 3 targets, 6 m] --> M2[Board + LoRa radio]
+    end
+    M2 -.-> L
+```
+
+The watch shows the squad, marked enemies and which side they are on (`ENEMY LEFT`, clock hour and distance), health, score and SOS. Up to 10 watches share one LoRa channel in turns, inside the EU868 1% duty cycle:
+
+```mermaid
+gantt
+    title One 4-second radio cycle
+    dateFormat x
+    axisFormat %L
+    section Slots of 400 ms
+    Player 1 :0, 400
+    Player 2 :400, 800
+    Player 3 :800, 1200
+    Players 4 to 9 :1200, 3600
+    Player 10 :3600, 4000
+```
+
+## Privacy and security
+
+- No account, email or password: the app signs in anonymously.
+- Nothing is sent before you finish the entry screen.
+- The database refuses anyone who is not signed in, and nobody can list the teams.
+- **The team name works like a password.** Anyone who knows it can join, so choose one that is hard to guess.
+- Your position is shared with your team while you use the app.
+- Teams do not see each other; only the organiser panel sees every team.
+
+## Project status
+
+| Part | State |
+|---|---|
+| Android app | Released (1.3.0) |
+| Web app (iPhone) | Online |
+| Field maps | New: tested in the web app, Android screens still need field testing |
+| Wear OS app | Working, installed manually |
+| LoRa radio | Tested and working |
+| DIY watch and radar | Prototype, assembled units not tested yet |
+
+## License
+
+**Closed source. © 2026 LoganxWrath, all rights reserved.** You may use the official app for your own games. Copying, modifying, redistributing or selling any part of it is not allowed. See [LICENSE](LICENSE).
+
+---
+<sub>Satellite imagery in screenshots: Esri World Imagery. Maps © their respective providers. Logan Tech Airsoft is a hobby project.</sub>
