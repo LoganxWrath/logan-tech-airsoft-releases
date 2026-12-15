@@ -62,6 +62,11 @@ Pick the look you like in **Settings > SKIN** (⚙). There are 11 military style
 
 ## Features
 
+### Two modes
+**BASE** (the default) keeps the game essentials: map, score and team alive, KILL / HIT (HIT turns into REVIVE), enemy / objective / regroup pings, push-to-talk, compass, combat lock and SOS. **ADVANCED** adds alive / medic status, orders, squad alert, map tools (ruler, routes, grid, breadcrumbs), night mode, following a teammate, respawn and match timers. Switch in **⚙ > APP MODE**, on Android and on the web.
+
+The top bar has three menus that open and close: **CONNECT** (GPS, LoRa, offline cache, BT radar), **MAP** (map type, field map) and **GAME** (squad, stats).
+
 ### Map and navigation
 | Tool | What it does |
 |---|---|
@@ -82,6 +87,9 @@ Pick the look you like in **Settings > SKIN** (⚙). There are 11 military style
 | Field zones | Safe zone, respawns, objective zone |
 | Status and score | Alive / hit / medic, kills and deaths, scoreboard, 5-minute respawn timer |
 | Match tools | Match clock, respawn wave warnings, quick radio phrases translated on each device |
+| Orders | Advance, hold, attack, defend, regroup, retreat: every teammate answers OK and you see how many did; each order has its own vibration |
+| Voice | Hold to talk (up to 10 s); only your own team hears it. Android phones also pass voice to each other **without internet**: every phone with the app open works as a repeater |
+| Match summary | Kills and deaths are not shown during the game; they appear on the map when you save the match (STATS) |
 
 ### Safety
 | Tool | What it does |
@@ -90,11 +98,12 @@ Pick the look you like in **Settings > SKIN** (⚙). There are 11 military style
 | Isolation warning | Nearest teammate is more than 150 m away |
 | Friendly fire warning | A teammate is in your line of sight |
 | Low battery | A teammate drops to 15% or less |
+| Are you OK? | After a hard fall or standing still too long (you choose, off by default), the phone or watch asks; no answer in 30 seconds sends an SOS |
 
 > The SOS is a help for your squad, **not** a replacement for emergency services. Call them directly in a real emergency.
 
 ### Comfort
-11 skins with map darkness and panel opacity, night mode (red filter / low brightness), combat lock with four giant buttons for gloves, portrait and landscape, compass calibration, screen kept awake. The Android app tells you when a new version is ready.
+11 skins with map darkness and panel opacity, night mode (red filter / low brightness), combat lock with four giant buttons for gloves, portrait and landscape, compass calibration, screen kept awake, power saver (GPS every 8 s). The Android app tells you when a new version is ready.
 
 ## How it works
 
@@ -137,7 +146,7 @@ sequenceDiagram
 
 | Where | What is kept | How |
 |---|---|---|
-| Android app | Your career: games played, total kills and deaths, K/D and a history of matches | Open **STATS** and save the match when the game ends |
+| Android app | Your career: games played, total kills and deaths, K/D and a history of matches | Open **GAME > STATS** and save the match when the game ends: the match summary shows the kills and deaths on the map |
 | Team scoreboard (Android and web) | Kills and deaths of everyone in the current team | Automatic |
 | Organiser panel | The whole game: where everyone moved and what was marked | Press **Record** at the start, export the file, replay it later with a heat map |
 
@@ -151,7 +160,7 @@ flowchart LR
 
 ## Organiser field maps
 
-Load the map the organiser sent you and see it **on top of the satellite view**.
+Load the map the organiser sent you (**MAP > FIELD MAP**) and see it **on top of the satellite view**.
 
 ```mermaid
 flowchart TD
@@ -177,14 +186,15 @@ A desktop page for the person running the game: every team live on one map, even
 
 <p align="center"><img src="docs/watch-splash.png" width="200" alt="Logan Tech Airsoft starting on the watch"></p>
 
-A companion for Wear OS watches. It shows the same squad as your phone, so you can follow the game and act without taking the phone out. Keep the phone app running; the watch uses its own GPS when it has one. **Swipe left or right** to move between the three screens.
+A Wear OS app that also plays **on its own**. By default the watch is a separate player over its own Wi-Fi or LTE: choose the room, name, team and access code on the watch (screen 4, SETTINGS). Turn **PHONE LINK** on there to make the watch follow your phone as one player instead, the old way. The watch uses its own GPS. **Swipe left or right** to move between the four screens.
 
 | Screen | What you see and what you can do |
 |:-:|---|
 | <img src="docs/watch-radar.png" width="210"><br>**1. Radar** | You are the **white arrow** in the centre. Teammates are dots with their name: **green** alive, **orange** needs a medic, **red ✕** hit. **Red cones** are enemies marked by the squad, pointing the way they face; they fade after 3 minutes. **Green circle** = safe zone, **red circle** = objective, **yellow ring** = regroup point, **line** = shared route.<br>Buttons on top: **N-UP / HDG** (tap: north up, or the map turns with you; hold: correct the compass by 5°), **range** (tap: 5 m up to 500 m), **RAD / SAT** (tap: black radar or satellite). Under them the match clock; at the bottom your kills and deaths. |
 | <img src="docs/watch-satellite.png" width="210"><br>**Satellite view** | The same radar on top of the satellite picture of the field. |
 | <img src="docs/watch-actions.png" width="210"><br>**2. Quick actions** | Tap a quarter: **ENEMY**, **OBJECTIVE**, **MEDIC** (tap again when you are healed) or **REGROUP**. The mark is placed where you stand and the whole squad sees it.<br>**Hold the centre:** ALERT, every teammate's phone and watch vibrates.<br>**Hold SOS for 3 seconds:** real emergency (see [Safety](#safety)). |
-| <img src="docs/watch-squad.png" width="210"><br>**3. Squad** | Team name and how many are alive, the active marks and every teammate with status, score, distance and an arrow pointing to them. Further down: compass calibration and red night mode. |
+| **3. Radio** | **Hold to talk** (voice to your team), radio phrases and orders to your team. An order from a teammate vibrates with its own rhythm and you answer OK. |
+| <img src="docs/watch-squad.png" width="210"><br>**4. Squad and settings** | Team name and how many are alive, the active marks and every teammate with status, score, heart rate, distance and an arrow pointing to them (tap a name to follow it). Further down: compass calibration, red night mode and SETTINGS (phone link, room / name / team / code, screen, power saver, heart rate, fall and still alerts, save the field map for offline use). |
 
 **Side button, with gloves and without looking:** 1 press = +1 kill · 2 presses = hit (2 more = back alive) · 3 presses = radar / satellite.
 
@@ -195,7 +205,7 @@ A companion for Wear OS watches. It shows the same squad as your phone, so you c
 
 *Watch screenshots use an invented demo squad.*
 
-**Download:** `LoganTechAirsoft-RelogioWearOS.apk` in [Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest). It needs Wear OS 3 or newer and the phone app on your phone.
+**Download:** `LoganTechAirsoft-RelogioWearOS.apk` in [Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest). It needs Wear OS 3 or newer; the phone app is only needed for PHONE LINK.
 
 Watches cannot install an APK by themselves, so you install it once from a computer:
 
@@ -270,12 +280,12 @@ gantt
 
 | Part | State |
 |---|---|
-| Android app | Released (1.5.0), with update notice inside the app |
-| Web app (iPhone) | Online, same skins as Android |
+| Android app | Released (1.8.0), with update notice inside the app |
+| Web app (iPhone) | Online, same modes, menus, orders and voice as Android (voice without internet is Android only) |
 | Field maps | Tested in the web app, Android screens still need field testing |
 | Skins | New in 1.5.0: 11 styles on Android and web |
 | Team access code | Active on Android and web |
-| Wear OS app | Working, download in Releases (installed from a computer) |
+| Wear OS app | 1.4.1: plays on its own or linked to the phone, download in Releases (installed from a computer) |
 | LoRa radio | Tested and working |
 | DIY watch and radar | Prototype, assembled units not tested yet |
 
