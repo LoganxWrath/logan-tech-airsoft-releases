@@ -1,0 +1,28 @@
+name: "🍎 Join iPhone TestFlight / Participar no Teste iPhone"
+description: "Enter your Apple ID / iCloud email to receive an official TestFlight invite for Logan Tech Airsoft on iPhone."
+title: "[iPhone TestFlight] Join Request"
+labels: ["iphone-testflight"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 🍎 Logan Tech Airsoft — Native iPhone App (TestFlight)
+        **PT:** Escreve o teu **Nome / Callsign** e o **Email da tua conta Apple (iPhone / iCloud)** e carrega em **Create**. O sistema envia-te automaticamente o convite oficial da Apple por email (e apaga logo o teu email desta página para tua privacidade).
+        **EN:** Enter your **Name / Callsign** and your **Apple ID / iCloud Email** and click **Create**. Our automated system will send your official Apple TestFlight invite by email within seconds (and immediately scrub your email from this page for privacy).
+
+  - type: input
+    id: callsign
+    attributes:
+      label: "Name / Callsign (Nome)"
+      placeholder: "e.g. GHOST"
+    validations:
+      required: true
+
+  - type: input
+    id: apple_email
+    attributes:
+      label: "iPhone Apple ID / iCloud Email"
+      description: "Must be the email address signed into the App Store / TestFlight on your iPhone."
+      placeholder: "name@icloud.com"
+    validations:
+      required: true

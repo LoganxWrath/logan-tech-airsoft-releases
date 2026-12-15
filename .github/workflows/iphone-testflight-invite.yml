@@ -1,0 +1,140 @@
+name: Automated iPhone TestFlight Inviter
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Process iPhone TestFlight Invite & Activate Accepted Testers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          REPO: ${{ github.repository }}
+        run: |
+          node - <<'EOF'
+          const crypto = require('crypto');
+          const { execSync } = require('child_process');
+
+          const key = process.env.ASC_KEY_P8;
+          const kid = process.env.ASC_KEY_ID;
+          const iss = process.env.ASC_ISSUER_ID;
+          if (!key || !kid || !iss) {
+            console.error('Missing Apple API secrets');
+            process.exit(1);
+          }
+
+          const APP_ID = '6847686118';
+          const GROUP_ID = '3a3e8aec-12e9-4656-a2a0-800181f62b7d';
+
+          const header = Buffer.from(JSON.stringify({ alg: 'ES256', kid, typ: 'JWT' })).toString('base64url');
+          const now = Math.floor(Date.now() / 1000);
+          const payload = Buffer.from(JSON.stringify({ iss, iat: now, exp: now + 600, aud: 'appstoreconnect-v1' })).toString('base64url');
+          const sig = crypto.sign('sha256', Buffer.from(header + '.' + payload), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url');
+          const token = header + '.' + payload + '.' + sig;
+          const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+
+          async function activateAcceptedUsers() {
+            const uRes = await fetch('https://api.appstoreconnect.apple.com/v1/users?limit=100', { headers });
+            const uJson = await uRes.json();
+            const btRes = await fetch(`https://api.appstoreconnect.apple.com/v1/betaGroups/${GROUP_ID}/betaTesters?limit=100`, { headers });
+            const btJson = await btRes.json();
+            const existing = new Set((btJson.data || []).map(x => (x.attributes.email || '').toLowerCase()));
+
+            for (const user of (uJson.data || [])) {
+              const em = (user.attributes.username || '').toLowerCase();
+              if (!em || em === 'mataloto15@gmail.com' || existing.has(em)) continue;
+              const addRes = await fetch('https://api.appstoreconnect.apple.com/v1/betaTesters', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                  data: {
+                    type: 'betaTesters',
+                    attributes: {
+                      email: user.attributes.username,
+                      firstName: user.attributes.firstName || 'Operator',
+                      lastName: user.attributes.lastName || 'Squad'
+                    },
+                    relationships: {
+                      betaGroups: { data: [{ type: 'betaGroups', id: GROUP_ID }] }
+                    }
+                  }
+                })
+              });
+              console.log('Activated TestFlight user:', em, addRes.status);
+            }
+          }
+
+          async function handleIssue() {
+            const body = process.env.ISSUE_BODY || '';
+            const num = process.env.ISSUE_NUMBER;
+            const repo = process.env.REPO;
+            if (!num) return;
+
+            const emailMatch = body.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+            // Immediately scrub personal email from the public issue body for privacy
+            execSync(`gh issue edit ${num} -R ${repo} --title "[iPhone TestFlight] Processed" --body "🔒 *Email scrubbed automatically for operator privacy.*"`, { stdio: 'inherit' });
+
+            if (!emailMatch) {
+              execSync(`gh issue close ${num} -R ${repo} -c "❌ No valid email detected. Please open a new request and enter your Apple ID email."`, { stdio: 'inherit' });
+              return;
+            }
+
+            const email = emailMatch[0].trim();
+            const lines = body.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            let callsign = 'Operator';
+            const csIdx = lines.findIndex(l => l.includes('Name / Callsign'));
+            if (csIdx >= 0 && lines[csIdx + 1] && !lines[csIdx + 1].startsWith('###')) {
+              callsign = lines[csIdx + 1].replace(/[^A-Za-z0-9 _-]/g, '').slice(0, 24) || 'Operator';
+            }
+
+            const invRes = await fetch('https://api.appstoreconnect.apple.com/v1/userInvitations', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                data: {
+                  type: 'userInvitations',
+                  attributes: {
+                    email,
+                    firstName: callsign,
+                    lastName: 'Squad',
+                    roles: ['MARKETING'],
+                    allAppsVisible: false,
+                    provisioningAllowed: false
+                  },
+                  relationships: {
+                    visibleApps: { data: [{ type: 'apps', id: APP_ID }] }
+                  }
+                }
+              })
+            });
+
+            const msg = (invRes.status === 201 || invRes.status === 409)
+              ? "✅ **PT:** Convite enviado! 1) Instala a app grátis **TestFlight** na App Store. 2) Abre o teu email (vê também no Spam) e clica em **Accept Invitation** no email da Apple. Dentro de poucos minutos recebes automaticamente o 2.º email do TestFlight com o botão **View in TestFlight → Install**!\\n\\n✅ **EN:** Invite sent! 1) Install **TestFlight** from the App Store. 2) Open the Apple email you just received and tap **Accept Invitation**. Within a few minutes our server will automatically activate your TestFlight access and send the **Install** button!"
+              : "⚠️ Could not register automatically (Apple returned status " + invRes.status + "). The organiser will approve manually.";
+
+            execSync(`gh issue close ${num} -R ${repo} -c "${msg}"`, { stdio: 'inherit' });
+          }
+
+          (async () => {
+            if (process.env.EVENT_NAME === 'issues') {
+              await handleIssue();
+            }
+            await activateAcceptedUsers();
+          })();
+          EOF
