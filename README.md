@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/banner.png" alt="Logan Tech Airsoft - tactical squad tracker" width="100%"></p>
 
 <p align="center">
-<a href="https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest/download/LoganTechAirsoft-Telemovel.apk"><img src="https://img.shields.io/badge/ANDROID_1.8.1-download_APK-84cc16?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK"></a>
-<a href="https://github.com/LoganxWrath/logan-tech-airsoft-releases/issues/new?template=iphone-testflight.yml"><img src="https://img.shields.io/badge/APPLE_iPHONE_1.9.1-JOIN_TESTFLIGHT_(ENTER_EMAIL)-c8844a?style=for-the-badge&logo=apple&logoColor=white" alt="Join iPhone TestFlight"></a>
-<a href="https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest/download/LoganTechAirsoft-RelogioWearOS.apk"><img src="https://img.shields.io/badge/WEAR_OS_1.4.1-download_WATCH_APK-38bdf8?style=for-the-badge&logo=smartwatch&logoColor=white" alt="Download Wear OS APK"></a>
+<a href="https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest/download/LoganTechAirsoft-Telemovel.apk"><img src="https://img.shields.io/badge/ANDROID_1.10.0-download_APK-84cc16?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK"></a>
+<a href="https://github.com/LoganxWrath/logan-tech-airsoft-releases/issues/new?template=iphone-testflight.yml"><img src="https://img.shields.io/badge/APPLE_iPHONE_1.10.0-JOIN_TESTFLIGHT_(ENTER_EMAIL)-c8844a?style=for-the-badge&logo=apple&logoColor=white" alt="Join iPhone TestFlight"></a>
+<a href="https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest/download/LoganTechAirsoft-RelogioWearOS.apk"><img src="https://img.shields.io/badge/WEAR_OS_1.5.0-download_WATCH_APK-38bdf8?style=for-the-badge&logo=smartwatch&logoColor=white" alt="Download Wear OS APK"></a>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@ Every operator sees teammates live on satellite/topographic/dark maps with real-
 
 ## 🍎 Join the iPhone Beta (Apple TestFlight)
 
-Because Apple does not allow installing `.ipa` files directly from a browser, the **native iPhone app (`v1.9.1`, build 36)** is distributed officially through **Apple TestFlight** and installs directly onto your iPhone Home Screen with automatic over-the-air updates.
+Because Apple does not allow installing `.ipa` files directly from a browser, the **native iPhone app (`v1.10.0`)** is distributed officially through **Apple TestFlight** and installs directly onto your iPhone Home Screen with automatic over-the-air updates.
 
 ### 👉 [**CLICK HERE TO ENTER YOUR APPLE ID / iCLOUD EMAIL & JOIN TESTFLIGHT**](https://github.com/LoganxWrath/logan-tech-airsoft-releases/issues/new?template=iphone-testflight.yml)
 
@@ -34,6 +34,15 @@ Because Apple does not allow installing `.ipa` files directly from a browser, th
 *(Teammates already inside the app can also invite iPhone players directly from **⚙ → 🍎 IPHONE**).*
 
 ---
+
+## New in 1.10.0
+
+- **Shared field map:** MAP > FIELD MAP > SHARE WITH ROOM sends the organiser's map to everybody; the watch draws its outlines and points.
+- **This game:** distance, time alive and top heart rate, with a share card (no location on it).
+- **Game replay:** the whole game played back on the satellite map (GAME > STATS).
+- **Organiser mode:** GAME > ORGANISER starts and ends the game, sends CEASE FIRE and lists the players; reduced version on the watch.
+- **Earbud button to talk** (Android, off by default).
+- **Battery:** screen off in the pocket and when idle, slower GPS when standing still, offline voice searches in turns, BT radar turns off after 5 minutes.
 
 ## Contents
 - [🍎 Join iPhone TestFlight](#-join-the-iphone-beta-apple-testflight)
@@ -47,7 +56,7 @@ Because Apple does not allow installing `.ipa` files directly from a browser, th
   - [Squad Orders & Haptic Vibration Rhythms](#4-squad-orders--haptic-vibration-rhythms)
   - [Settings Modal (`⚙` — `OPERATOR` · `SQUAD` · `STATS` · `🍎 IPHONE`)](#5-settings--command-modal-)
 - [Offline Communications (Mesh Voice, LoRa BLE & Offline Map Cache)](#offline-communications-zero-internet-play)
-- [Wear OS Smartwatch (`v1.4.1` — Standalone & Phone Link)](#wear-os-smartwatch-v141)
+- [Wear OS Smartwatch (`v1.5.0` — Standalone & Phone Link)](#wear-os-smartwatch-v150)
 - [DIY LoRa Watch & Radar Cartridge](#diy-lora-watch-and-radar-prototype)
 - [Privacy, Security & Project Status](#privacy-and-security)
 
@@ -55,8 +64,8 @@ Because Apple does not allow installing `.ipa` files directly from a browser, th
 
 ## Quick Start
 
-1. **Android (`v1.8.1`):** Download [`LoganTechAirsoft-Telemovel.apk`](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest/download/LoganTechAirsoft-Telemovel.apk) and allow installation. Future updates are delivered automatically inside the app (OTA) and permissions are preserved permanently (`🔓 KEEP PERMISSIONS`).
-2. **Apple iPhone (`v1.9.1`):** Register your email via the [**🍎 TestFlight Invite Tab**](https://github.com/LoganxWrath/logan-tech-airsoft-releases/issues/new?template=iphone-testflight.yml), install via **TestFlight**, and allow Location, Microphone, Bluetooth, and Notifications **once** — the native app never asks again and keeps updating your GPS in the background with the screen locked.
+1. **Android (`v1.10.0`):** Download [`LoganTechAirsoft-Telemovel.apk`](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest/download/LoganTechAirsoft-Telemovel.apk) and allow installation. Future updates are delivered automatically inside the app (OTA) and permissions are preserved permanently (`🔓 KEEP PERMISSIONS`).
+2. **Apple iPhone (`v1.10.0`):** Register your email via the [**🍎 TestFlight Invite Tab**](https://github.com/LoganxWrath/logan-tech-airsoft-releases/issues/new?template=iphone-testflight.yml), install via **TestFlight**, and allow Location, Microphone, Bluetooth, and Notifications **once** — the native app never asks again and keeps updating your GPS in the background with the screen locked.
 3. **Entry Screen:** Enter your **CALLSIGN** (e.g. `GHOST`), your **ROOM / SQUAD CODE** (e.g. `ALFA-42`), choose your **TEAM** (`ALPHA` green, `BRAVO` blue/cyan, `CHARLIE` amber), and select your language (`EN` · `PT` · `NL` · `FR`).
 4. **Team Access Code (`🔒`):** On first launch, enter the private **Team Access Code** provided by your squad leader (`WOLF-XXXX-XXXX`). It is saved permanently in native device storage.
 
@@ -77,7 +86,7 @@ Mounted horizontally on a plate-carrier chest rig or forearm board, the live map
 
 <p align="center"><img src="docs/land-lock.jpg" width="900" alt="Combat lock"></p>
 
-### Native iPhone (`v1.9.1` — `BASE` Mode vs `ADVANCED` Mode)
+### Native iPhone (`v1.10.0` — `BASE` Mode vs `ADVANCED` Mode)
 The new 3-menu top bar (`CONNECT ▾` · `MAP ▾` · `GAME ▾` · `⚙`) sits cleanly below the iPhone Dynamic Island with full-bleed satellite imagery and zero element overlap.
 
 | iPhone `BASE` Mode (Default — Essentials) | iPhone `ADVANCED` Mode (Full Command & Map Tools) |
@@ -242,12 +251,12 @@ Every squad order vibrates the phone (Core Haptics on iPhone / Vibrator on Andro
 
 ```mermaid
 flowchart LR
-    subgraph Android_iPhone["Native Phones (Android 1.8.1 & iPhone 1.9.1)"]
+    subgraph Android_iPhone["Native Phones (Android 1.10.0 & iPhone 1.10.0)"]
         A[Android App]
         I[iPhone App]
     end
     subgraph Watch["Smartwatch"]
-        W[Wear OS 1.4.1<br/>Standalone LTE/Wi-Fi or Phone Link]
+        W[Wear OS 1.5.0<br/>Standalone LTE/Wi-Fi or Phone Link]
     end
     subgraph Offline_Mesh["Offline P2P Voice (6 Hops, No Internet)"]
         A <-->|Google Nearby P2P| A2[Other Androids]
@@ -278,7 +287,7 @@ flowchart LR
 
 ---
 
-## Wear OS Smartwatch (`v1.4.1`)
+## Wear OS Smartwatch (`v1.5.0`)
 
 <p align="center"><img src="docs/watch-splash.png" width="200" alt="Logan Tech Airsoft starting on the watch"></p>
 
@@ -336,9 +345,9 @@ For zero-coverage forest MilSims: custom ESP32-S3 + SX1262 868 MHz LoRa wrist un
 
 | Platform | Version | Status |
 |---|---|---|
-| **Android Phone App** | **`1.8.1`** (code 12) | Released in [GitHub Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest) + automatic OTA update & `🔓 KEEP PERMISSIONS` |
-| **Apple iPhone Native App** | **`1.9.1`** (build 36) | Live on **Apple TestFlight** — 100% standalone native bundle with background GPS, Core Haptics, LoRa BLE (`AIRSOFT-W` + Meshtastic), BT Proximity Radar, Offline Tile Cache, Offline Multipeer Voice & Career ([Join here](https://github.com/LoganxWrath/logan-tech-airsoft-releases/issues/new?template=iphone-testflight.yml)) |
-| **Wear OS Smartwatch App** | **`1.4.1`** (code 8) | Released in [GitHub Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest) — standalone Wi-Fi/LTE + Phone Link + Wear OS 6 `❤` Heart Rate |
+| **Android Phone App** | **`1.10.0`** (code 19) | Released in [GitHub Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest) + automatic OTA update & `🔓 KEEP PERMISSIONS` |
+| **Apple iPhone Native App** | **`1.10.0`** | Live on **Apple TestFlight** — 100% standalone native bundle with background GPS, Core Haptics, LoRa BLE (`AIRSOFT-W` + Meshtastic), BT Proximity Radar, Offline Tile Cache, Offline Multipeer Voice & Career ([Join here](https://github.com/LoganxWrath/logan-tech-airsoft-releases/issues/new?template=iphone-testflight.yml)) |
+| **Wear OS Smartwatch App** | **`1.5.0`** (code 9) | Released in [GitHub Releases](https://github.com/LoganxWrath/logan-tech-airsoft-releases/releases/latest) — standalone Wi-Fi/LTE + Phone Link + Wear OS 6 `❤` Heart Rate |
 | **LoRa BLE (`AIRSOFT-W` & Meshtastic)** | Active | Working natively on **both Android and iPhone** |
 | **11 Military Skins & 4 Languages** | Active | `EN` · `PT` · `NL` · `FR` across Android and iPhone |
 
